@@ -80,6 +80,19 @@ app.put("/chats/:id", async (req, res) => {
   res.redirect("/chats");
 });
 
+// DELETE POST
+app.delete("/chats/:id", (req, res) => {
+  let { id } = req.params;
+  Chat.findByIdAndDelete(id)
+    .then(() => {
+      console.log("chat deleted");
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+  res.redirect("/chats");
+});
+
 // let chat1 = new Chat({
 //   from: "Latif",
 //   to: "hassan",
